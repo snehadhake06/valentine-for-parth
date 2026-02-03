@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Love Letter 💌</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="photo-bg">
+<div class="hearts-container"></div>
+
+<div class="card center love-letter-card">
+  <div class="love-letter">
+    <span id="typedText"></span><span class="cursor">|</span>
+  </div>
+</div>
+<button class="bottom-center" onclick="goRestart()">Restart</button>
+<audio id="bgMusic" src="love.mp3" autoplay loop></audio>
+
+<script>
+const music = document.getElementById('bgMusic');
+music.addEventListener('loadedmetadata', () => {
+  const savedTime = localStorage.getItem('musicTime');
+  if(savedTime) music.currentTime = savedTime;
+});
+</script>
+
+<script src="script.js"></script>
+<script>startTypewriter();</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>YAY 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="yes-page">
+<div class="hearts-container"></div>
+<canvas id="confetti"></canvas>
+
+<div class="card center">
+  <h1>YAYYYY 💕</h1>
+  <img src="43d19ffbe4f4d86f8c5f8207764971f9.gif" class="couple">
+  <a href="loveletter.html" class="anchor-button">Do you know how much I love you? 💖</a>
+</div>
+<!-- Page 1 -->
+<audio id="bgMusic" src="love.mp3" autoplay loop></audio>
+
+<script>
+const music = document.getElementById('bgMusic');
+
+// Save time before leaving
+window.addEventListener('beforeunload', () => {
+  localStorage.setItem('musicTime', music.currentTime);
+});
+</script>
+
+<script src="script.js"></script>
+<script>startConfetti();</script>
+</body>
+</html>

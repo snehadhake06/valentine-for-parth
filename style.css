@@ -1,0 +1,261 @@
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: linear-gradient(135deg, #ff9a9e, #fff, #ffc0cb);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Photo background for one page */
+body.photo-bg {
+
+    background: url("wp13671636.jpg");
+    background-size: cover;
+}
+
+
+body.yes-page {
+    background: url("WhatsApp\ Image\ 2026-02-02\ at\ 19.06.45.jpeg");
+    background-size: cover;
+}
+
+body.center-page {
+    background: url("illusion.jpeg");
+    background-size: cover;
+}
+
+body.surprise {
+    background: url("boom.png");
+    background-size: cover;  /* or contain */
+    background-position: center -180px; /* moves image to top */
+}
+
+.surprise {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    transform: scale(0); /* Start tiny */
+    animation: boom 1s ease-out forwards; /* Run boom animation */
+}
+
+
+  /* Keyframes for boom/zoom effect */
+  @keyframes boom {
+    0% {
+      transform: scale(0);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(1.2);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+/* Center the Valentine question card */
+.center-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.bottom-center {
+  position: fixed;     /* Fixes the button relative to the viewport */
+  bottom: 20px;        /* Distance from the bottom */
+  left: 50%;           /* Move to horizontal center */
+  transform: translateX(-50%); /* Center the button horizontally */
+  padding: 10px 20px;
+  background-color: #f56385;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  text-align: center;
+  width: 350px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  margin: 50px auto;
+}
+
+input {
+  padding: 10px;
+  border-radius: 15px;
+  border: 1px solid #ff4d6d;
+  width: 80%;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+button, .anchor-button {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 5px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button:hover, .anchor-button:hover {
+  background: #ff1f4c;
+}
+
+/* Floating Hearts */
+.hearts-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 24px;
+  animation: floatUp 5s linear;
+}
+
+@keyframes floatUp {
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Emoji Reactions */
+.emoji {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  font-size: 80px;
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}
+
+/* YES page – card at top left */
+.yes-page .card {
+    position: fixed;
+    top: 0px;      /* distance from top */
+    left: 20px;     /* distance from left */
+}
+
+
+/* Typewriter Letter */
+.love-letter-card {
+    width: 650px;          /* makes it wider */
+    min-height: 420px;     /* makes it taller */
+    padding: 40px;         /* more breathing space */
+
+    background: linear-gradient(135deg, #ff9a9e, #ffc0cb);
+    color: #ffffff;
+    border-radius: 30px;
+
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+
+.cursor {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.couple {
+  width: 180px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Confetti canvas fills screen */
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Quiz Heading */
+.quiz-heading {
+  font-size: 28px;
+  color: #ff1f4c;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Popup container BELOW card */
+#popup-container {
+    width: 100%;
+    height: 70px;           /* reserves empty space */
+    margin-top: 20px;
+    display: flex;
+    justify-content: center; /* CENTER horizontally */
+    align-items: center;
+}
+
+/* Popup message */
+.popup-message {
+    margin: 0 auto;
+    background: linear-gradient(135deg, #ff1f4c, #ff4d6d);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 12px 22px;
+    max-width: 280px;
+    text-align: center;
+    border-radius: 30px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+    opacity: 0;
+    transform: scale(0.6);
+    animation: popupBounce 0.4s ease forwards;
+}
+
+.popup-message.correct::before {
+    content: "😍 ";
+}
+
+.popup-message.wrong::before {
+    content: "😡 ";
+}
+
+/* Strong pop animation */
+@keyframes popupBounce {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
